@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cum se topesc banii</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Cât mai cumpără banii puși deoparte. Și care e inflația ta, nu a coșului mediu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="piece.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+      </filter>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect class="hatch-wash" width="5" height="5"/>
+        <line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="de-asta stă strâmb">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>Cum se topesc banii</h1>
+    </div>
+    <p class="lede">Nu-i vezi plecând.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="buy mattress" aria-labelledby="mattress-title" data-reveal>
+      <div class="ask">
+        <h2 id="mattress-title">Sub saltea</h2>
+        <div class="slider">
+          <label for="from-year">ai pus deoparte 100 de lei în <strong id="from-label">2015</strong></label>
+          <div class="track plain">
+            <input type="range" id="from-year" min="1991" max="2024" step="1" value="2015">
+          </div>
+        </div>
+        <p class="note old-lei" id="old-lei" hidden>în lei vechi. În 2005, 10.000 de lei vechi au devenit 1 leu nou. Zerourile au plecat, prețurile au rămas.</p>
+      </div>
+
+      <div class="answer">
+        <p class="answer-label">azi cumpără cât</p>
+        <p class="hero" id="left-hero" aria-live="polite"></p>
+        <p class="hero-sub" id="left-sub"></p>
+        <figure class="grid-figure">
+          <svg id="bill" viewBox="0 0 320 150" role="img"></svg>
+          <svg id="curve" role="img"></svg>
+          <figcaption id="curve-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="saving" aria-labelledby="basket-title">
+      <h2 id="basket-title" data-reveal="write"><span>Inflația pe alese</span></h2>
+      <p data-reveal>Inflația oficială e a unui coș mediu. Al tău nu e mediu.</p>
+      <div class="fields period" data-reveal>
+        <label class="field">
+          <span>din</span>
+          <span class="entry"><select id="basket-from"></select></span>
+        </label>
+        <p class="rate">până în <strong>2025</strong></p>
+      </div>
+      <div class="chips" id="presets" role="group" aria-label="Coșuri de exemplu" data-reveal></div>
+      <p class="note">cât din cheltuieli merge pe fiecare. trage de ele.</p>
+      <div class="basket" id="basket" data-reveal></div>
+      <dl class="compare verdict" data-reveal>
+        <div>
+          <dt>inflația ta</dt>
+          <dd id="yours"></dd>
+          <p class="per-year" id="yours-year"></p>
+        </div>
+        <div>
+          <dt>cea oficială</dt>
+          <dd id="official"></dd>
+          <p class="per-year" id="official-year"></p>
+        </div>
+      </dl>
+      <p class="note saved-note" id="verdict-note" aria-live="polite"></p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>O taxă ascunsă</span></h2>
+      <p data-reveal>Fiecare are cota lui de impozit. Și rata lui de inflație.</p>
+      <p data-reveal>Lovește cel mai tare pe cine nu are bunuri.</p>
+      <blockquote data-reveal>Trebuie să alergi cât poți de tare ca să rămâi pe loc.</blockquote>
+      <p class="question" data-reveal="write"><span>Tu în ce îți ții munca?</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>Sub saltea: inflația anuală medie (INS, prin Banca Mondială), din anul ales până în 2025.</li>
+        <li>Inflația pe alese: indicii de prețuri armonizați (IPCA, Eurostat) pe 15 grupe și ponderile oficiale din 2025.</li>
+        <li>Cu coșul mediu, inflația ta iese exact cea oficială. Fiecare grupă pe care o muți în sus sau în jos o schimbă după cât s-a scumpit grupa față de coșul întreg.</li>
+        <li>IPCA și IPC-ul INS diferă puțin. De-asta cifrele din cele două părți nu se potrivesc perfect.</li>
+        <li>Coșurile de exemplu sunt inventate, ca să vezi diferența.</li>
+        <li>Nimic din ce alegi nu pleacă din browserul tău.</li>
+      </ul>
+      <p class="sources" id="sources"></p>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <a href="../cata-viata-te-costa/">Câtă viață te costă</a>
+      <span aria-current="page">Cum se topesc banii</span>
+      <a href="../de-ce-cumperi/">De ce cumperi</a>
+      <a href="../50-plus-1-leu/">50% + 1 leu</a>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Pagina are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>

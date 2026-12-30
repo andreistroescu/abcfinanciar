@@ -1,0 +1,75 @@
+/* Cum se topesc banii: only what differs from the shared sheet */
+
+.track.plain { padding-bottom: 4px; }
+
+.mattress .ask h2 { margin-bottom: 4px; }
+.old-lei { font-size: 1.15rem; }
+
+/* The banknote: what's left is gold paper, what's gone is a red-hatched ghost */
+#bill { display: block; width: 100%; max-width: 360px; height: auto; margin-top: 6px; margin-bottom: 28px; overflow: visible; }
+.bill-gone { fill: url(#hatch); opacity: 0.55; }
+.bill-left { fill: color-mix(in srgb, var(--gold) 32%, var(--paper)); stroke: var(--gold); stroke-width: 1.5; }
+.drips { fill: color-mix(in srgb, var(--gold) 32%, var(--paper)); stroke: var(--gold); stroke-width: 1.2; filter: url(#wobble); }
+.end-label { fill: var(--red); font-family: var(--hand); font-size: 18px; }
+.bill-edge { fill: none; stroke: var(--ink); stroke-width: 2; }
+.bill-face { fill: var(--ink); font-family: var(--hand); font-size: 48px; font-weight: 700; }
+.bill-small { fill: var(--ink-soft); font-family: var(--hand); font-size: 22px; }
+
+#curve { display: block; width: 100%; max-width: 360px; height: auto; margin-top: 14px; overflow: visible; }
+.axis { stroke: var(--cell-line); stroke-width: 1; }
+.melt-line { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; filter: url(#wobble); }
+.animate .melt-line { stroke-dasharray: 1; animation: draw-line 1100ms ease-out both; }
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.year-dot { fill: transparent; cursor: help; }
+.year-dot:hover { fill: var(--red); }
+.axis-label { fill: var(--ink-soft); font-family: var(--hand); font-size: 17px; }
+
+/* Your basket */
+.period { grid-template-columns: minmax(0, 140px) auto; align-items: end; }
+.entry select {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--hand);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.basket { display: grid; gap: 2px 0; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.4rem;
+  grid-template-areas: "label share" "range range" "rise rise";
+  gap: 0 10px;
+  align-items: center;
+  padding-block: 4px 8px;
+  border-bottom: 1px dashed var(--cell-line);
+}
+.row label { grid-area: label; font-size: 1rem; }
+.row .share { grid-area: share; text-align: right; font-family: var(--hand); font-size: 1.5rem; line-height: 1; }
+.row input[type="range"] { grid-area: range; height: 32px; }
+.row.empty label, .row.empty .share { color: var(--ink-soft); opacity: 0.6; }
+
+.rise { grid-area: rise; display: flex; align-items: center; gap: 8px; cursor: help; }
+.rise-bar { display: block; height: 8px; max-width: 70%; min-width: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 6L6 0' stroke='%23c4201a' stroke-width='1.6'/%3E%3C/svg%3E"); background-color: var(--wash); border-radius: 2px; transition: width 300ms ease; }
+.rise-bar.down { background: var(--cell-line); }
+.rise-text { color: var(--red); font-family: var(--hand); font-size: 1.25rem; line-height: 1; white-space: nowrap; }
+
+.verdict dd { font-size: 2.8rem; }
+.verdict dd.writing { animation: write 520ms cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+.per-year { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+
+.sources { margin-top: 10px; color: var(--ink-soft); font-size: 0.9rem; }
+
+
+@media (min-width: 900px) {
+  .mattress.buy { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px; }
+  .row {
+    grid-template-columns: minmax(0, 11rem) 3.4rem minmax(0, 1fr) minmax(0, 9rem);
+    grid-template-areas: "label share range rise";
+    padding-block: 2px;
+  }
+}
