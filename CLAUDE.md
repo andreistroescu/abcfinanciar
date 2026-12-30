@@ -53,6 +53,11 @@ Opening the HTML files directly doesn't work, because the scripts are modules.
 
 ## Going live
 
-- Hosted on Cloudflare: Worker `abcfinanciar`, in the account that holds the domain. Anything that reaches `main` and changes `site/` is published automatically by `.github/workflows/deploy.yml`.
-- So work in a pull request, not directly on `main`. The repo owner reviews and merges.
+- Hosted on Cloudflare: Worker `abcfinanciar`, in the account that holds the domain. Settings are in `wrangler.jsonc`.
+- Work in a pull request, not directly on `main`. The repo owner reviews and merges.
+- Merging does not publish. Publish only when the person you are working with asks, from an up-to-date `main`:
+  1. `git checkout main`, `git pull`, and check that `git status` is clean. `wrangler deploy` uploads `site/` as it is on the computer, merged or not.
+  2. `npx wrangler deploy`. If it asks for an account, choose the one that holds the domain.
+  3. Check the changed pages on https://abcfinanciar.ro and on `www`.
+- Once per computer, run `npx wrangler login` first. The person signs in and approves it themselves. On a computer that isn't theirs, run `npx wrangler logout` at the end.
 - All seven HTML files carry `noindex` while the site is a draft. Remove it from all of them at launch, not before.
