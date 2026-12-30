@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50% + 1 leu</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Cât timp îți cumpără o lună de muncă, dacă pui deoparte jumătate din salariu. Și un leu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="piece.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wobble-soft" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+      </filter>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect class="hatch-wash" width="5" height="5"/>
+        <line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="un leu face diferența">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>50% + 1 leu</h1>
+    </div>
+    <p class="lede">De aici, munca începe să-ți cumpere timpul înapoi.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="saving" aria-labelledby="pay-title">
+      <h2 id="pay-title" data-reveal="write"><span>Cât pui deoparte?</span></h2>
+      <div class="fields" data-reveal>
+        <label class="field">
+          <span>salariu net</span>
+          <span class="entry"><input id="salary" inputmode="decimal" autocomplete="off" value="5.688" data-tip="media pe țară, august 2026. mulți iau mai puțin"><span class="unit">lei</span></span>
+        </label>
+      </div>
+      <p class="error" id="pay-error" role="alert" hidden></p>
+      <div class="slider" data-reveal>
+        <label for="saved">pui deoparte <strong id="saved-share">20%</strong><strong id="saved-money" class="slider-money"></strong></label>
+        <div class="track">
+          <input type="range" id="saved" min="0" max="80" step="1" value="20">
+          <button type="button" class="tick" id="plus-one" data-tip="jumătate, și încă un leu">50% + 1 leu</button>
+        </div>
+      </div>
+      <p class="note saved-note" id="saved-note" aria-live="polite"></p>
+    </section>
+
+    <section class="buy ledger" aria-labelledby="ledger-title" data-reveal>
+      <div class="answer">
+        <p class="answer-label" id="ledger-title">o lună de muncă îți cumpără</p>
+        <p class="hero" id="hero" aria-live="polite"></p>
+        <p class="hero-sub" id="hero-sub">de trai fără salariu</p>
+      </div>
+      <figure class="grid-figure">
+        <svg id="ledger" role="img"></svg>
+        <figcaption id="ledger-caption"></figcaption>
+      </figure>
+    </section>
+
+    <section class="saving" aria-labelledby="years-title">
+      <h2 id="years-title" data-reveal="write"><span>Și dacă ții așa?</span></h2>
+      <div class="slider" data-reveal>
+        <label for="years">muncești <strong id="years-label">10 ani</strong></label>
+        <div class="track plain">
+          <input type="range" id="years" min="1" max="40" step="1" value="10">
+        </div>
+      </div>
+      <dl class="compare" data-reveal>
+        <div>
+          <dt>ai strâns destul să trăiești</dt>
+          <dd id="put-aside"></dd>
+        </div>
+        <div>
+          <dt>față de cât ai muncit</dt>
+          <dd id="put-aside-note" class="small-dd"></dd>
+        </div>
+      </dl>
+      <p class="note" data-reveal>Fără dobândă. Fără investiții. Doar ce n-ai cheltuit.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>De ce jumătate?</span></h2>
+      <p data-reveal>Sub ea, vinzi mai mult timp decât cumperi.</p>
+      <p data-reveal>La ea, o lună pentru o lună.</p>
+      <p data-reveal>Peste ea, fiecare leu e timp câștigat.</p>
+      <blockquote data-reveal>Dacă nu poți să te ridici de la masă, nu poți negocia.</blockquote>
+      <p class="question" data-reveal="write"><span>Munca e mai bună când nu ai nevoie de bani.</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>O lună de muncă îți cumpără: ce pui deoparte ÷ ce cheltui pe lună.</li>
+        <li>Ce cheltui = salariul minus ce pui deoparte. Cine cheltuie mai puțin are nevoie de mai puțin.</li>
+        <li>Fără dobândă, investiții sau inflație. Cu randament ajungi mai repede, cu inflație mai încet.</li>
+        <li>5.688 lei e câștigul salarial mediu net din august 2026 (INS). E o medie.</li>
+        <li>Nu oricine poate pune deoparte jumătate. Și 10% contează.</li>
+        <li>Nimic din ce scrii nu pleacă din browserul tău.</li>
+      </ul>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <a href="../cata-viata-te-costa/">Câtă viață te costă</a>
+      <a href="../cum-se-topesc-banii/">Cum se topesc banii</a>
+      <a href="../de-ce-cumperi/">De ce cumperi</a>
+      <span aria-current="page">50% + 1 leu</span>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Calculatorul are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>

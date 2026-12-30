@@ -1,0 +1,46 @@
+/* 50% + 1 leu: only what differs from piece 1 */
+
+/* The slider runs 0–80 here, so 50 sits at 62.5%; the thumb is 16px wide. */
+.tick {
+  left: calc(62.5% - 2px);
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.tick[aria-pressed="true"] { color: var(--red); }
+.tick:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+
+.track.plain { padding-bottom: 4px; }
+
+.ledger .answer { gap: 2px; }
+
+.row-label {
+  fill: var(--ink-soft);
+  font-family: var(--hand);
+  font-size: 17px;
+}
+
+#ledger { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
+
+.fill.life { fill: var(--gold); opacity: 0.85; }
+
+.even-line {
+  stroke: var(--cell-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  transition: stroke 200ms;
+}
+.past-half .even-line { stroke: var(--red); }
+
+.small-dd { font-size: 1.9rem; }
+
+
+@media (min-width: 900px) {
+  .ledger.buy { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
+}
