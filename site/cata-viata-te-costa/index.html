@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Câtă viață te costă</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Scrie salariul și un preț. Vezi câtă viață te costă.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3"/>
+      </filter>
+      <filter id="wobble-soft" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+      </filter>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect class="hatch-wash" width="5" height="5"/>
+        <line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="dacă ar fi așa de ușor">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>Câtă viață te costă</h1>
+    </div>
+    <p class="lede">Timpul nu-l mai primești înapoi.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="pay" aria-labelledby="pay-title">
+      <h2 id="pay-title" data-reveal="write"><span>Tu știi cât câștigi pe oră?</span></h2>
+      <div class="fields" data-reveal>
+        <label class="field">
+          <span>salariu net</span>
+          <span class="entry"><input id="salary" inputmode="decimal" autocomplete="off" value="5.688" data-tip="media pe țară, august 2026. mulți iau mai puțin"><span class="unit">lei</span></span>
+        </label>
+        <label class="field">
+          <span>ore pe lună</span>
+          <span class="entry"><input id="hours" inputmode="decimal" autocomplete="off" value="175" data-tip="cam 8 ore × 22 de zile. cu drumul cu tot?"><span class="unit">ore</span></span>
+        </label>
+        <p class="rate">ora ta <strong id="rate" tabindex="0" data-tip="atât plătește cineva pentru o oră din viața ta">32,50 lei</strong></p>
+      </div>
+      <p class="error" id="pay-error" role="alert" hidden></p>
+    </section>
+
+    <section class="buy" aria-labelledby="price-title" data-reveal>
+      <div class="ask">
+        <h2 id="price-title">Ce vrei să cumperi?</h2>
+        <div class="chips" id="chips" role="group" aria-label="Exemple"></div>
+        <div class="fields">
+          <label class="field">
+            <span>preț</span>
+            <span class="entry"><input id="price" inputmode="decimal" autocomplete="off" value="6.000"><span class="unit">lei</span></span>
+          </label>
+          <fieldset class="field cadence">
+            <legend>plătești</legend>
+            <label><input type="radio" name="cadence" value="once" checked><span>o dată</span></label>
+            <label><input type="radio" name="cadence" value="monthly"><span>lunar</span></label>
+          </fieldset>
+        </div>
+        <p class="error" id="price-error" role="alert" hidden></p>
+      </div>
+
+      <svg class="arrow" viewBox="0 0 60 44" aria-hidden="true">
+        <path pathLength="1" d="M3 30 C 16 8, 34 6, 54 20"/>
+        <path pathLength="1" d="M42 21 L 55 21 L 50 8"/>
+      </svg>
+
+      <div class="answer">
+        <p class="answer-label" id="result-label">te costă</p>
+        <p class="hero" id="hero" aria-live="polite"></p>
+        <p class="hero-sub" id="hero-sub"></p>
+        <figure class="grid-figure">
+          <svg id="grid" role="img"></svg>
+          <figcaption id="grid-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="saving" aria-labelledby="saving-title">
+      <h2 id="saving-title" data-reveal="write"><span>Dar nu dai tot salariul pe asta</span></h2>
+      <div class="slider" data-reveal>
+        <label for="saved">pui deoparte <strong id="saved-share">20%</strong><strong id="saved-money" class="slider-money"></strong></label>
+        <div class="track">
+          <input type="range" id="saved" min="5" max="70" step="1" value="20">
+          <span class="tick" data-tip="un an de muncă, un an de viață">50% + 1 leu</span>
+        </div>
+      </div>
+      <p class="note saved-note" id="saved-note" aria-live="polite"></p>
+      <dl class="compare" data-reveal>
+        <div>
+          <dt id="save-label">strângi suma în</dt>
+          <dd id="to-save"></dd>
+        </div>
+        <div>
+          <dt>sau trăiești fără salariu</dt>
+          <dd id="to-live"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>E scump? E ieftin?</span></h2>
+      <p data-reveal>Uneori merită.</p>
+      <blockquote data-reveal>Cele mai scumpe lucruri le plătim cu timp.</blockquote>
+      <p class="question" data-reveal="write"><span>Tu pentru ce îți dai viața?</span></p>
+      <p class="spent" data-reveal>Pagina asta te-a costat deja <strong id="spent" tabindex="0">0,00 lei</strong>.</p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>Ora ta = salariul net ÷ orele pe lună. O zi are 8 ore de muncă.</li>
+        <li>5.688 lei e câștigul salarial mediu net din august 2026 (INS). E o medie.</li>
+        <li>Prețurile sunt rotunjite, doar de pornire.</li>
+        <li>Fără dobânzi, inflație sau credit. E o măsură, nu un plan.</li>
+        <li>„Fără salariu” înseamnă suma împărțită la ce cheltui pe lună.</li>
+        <li>Nu toată lumea are un loc de muncă stabil sau un salariu din care să trăiască decent. Calculul nu schimbă asta.</li>
+        <li>Nimic din ce scrii nu pleacă din browserul tău.</li>
+      </ul>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <span aria-current="page">Câtă viață te costă</span>
+      <a href="../cum-se-topesc-banii/">Cum se topesc banii</a>
+      <a href="../de-ce-cumperi/">De ce cumperi</a>
+      <a href="../50-plus-1-leu/">50% + 1 leu</a>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Calculatorul are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>
