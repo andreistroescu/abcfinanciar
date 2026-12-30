@@ -49,6 +49,6 @@ Opening the HTML files directly doesn't work, because the scripts are modules.
 
 ## Going live
 
-- Hosted on Vercel, project `abcfinanciar`, deployed from the command line and from `site/` only. This repo is not connected to Vercel, so pushing does not publish anything.
-- Only the Vercel account owner deploys, and only when they say so.
+- Hosted on Cloudflare: Worker `abcfinanciar`, in the account that holds the domain. Anything that reaches `main` and changes `site/` is published automatically by `.github/workflows/deploy.yml`.
+- So work in a pull request, not directly on `main`. The repo owner reviews and merges.
 - All five HTML files carry `noindex` while the site is a draft. Remove it from all of them at launch, not before.
