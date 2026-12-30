@@ -1,0 +1,54 @@
+/* The front page: only what differs from the shared sheet */
+
+.home-pay { justify-items: center; text-align: center; }
+.home-pay .field { width: min(100%, 260px); text-align: left; }
+
+/* The road the money takes: one line, seven stops */
+.road { display: grid; gap: 48px; width: min(100%, 680px); justify-self: center; }
+
+.stage { position: relative; gap: 6px; padding-left: 34px; }
+.stage::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -70px;
+  left: 8px;
+  border-left: 2.5px dashed var(--gold);
+}
+.stage:last-child::before { bottom: 40px; }
+.stage::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--gold);
+  border-radius: 55% 45% 50% 60% / 50% 60% 45% 55%;
+  background: var(--paper);
+}
+.stage > p { max-width: 34em; }
+
+.stops { display: grid; gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+
+.stop {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 14px 7px 16px 9px / 9px 16px 7px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  text-decoration: none;
+  transition: transform 160ms, box-shadow 160ms;
+}
+.stop-name { font-family: var(--hand); font-size: clamp(1.9rem, 6vw, 2.2rem); font-weight: 700; line-height: 1.1; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.stop-ask { margin-top: 4px; }
+.stop-line { color: var(--red); font-family: var(--hand); font-size: 1.4rem; line-height: 1.2; }
+.stop-line:empty { display: none; }
+.stop:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+@media (hover: hover) {
+  .stop:hover { transform: translateY(-2px) rotate(-0.6deg); box-shadow: 6px 7px 0 var(--wash); }
+  li:nth-child(even) > .stop:hover { transform: translateY(-2px) rotate(0.6deg); }
+}

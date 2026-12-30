@@ -3,12 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ABC Financiar</title>
-  <link rel="icon" href="data:,">
+  <title>ABC financiar</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=cata-viata-te-costa/">
+  <meta name="description" content="Banii sunt timp. Șapte pagini despre cum vin, cum pleacă și ce rămâne.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="home.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="home.js"></script>
 </head>
 <body>
-  <p><a href="cata-viata-te-costa/">Câtă viață te costă</a></p>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wobble-soft" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2"/>
+      </filter>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect class="hatch-wash" width="5" height="5"/>
+        <line class="hatch-line" x1="0" y1="0" x2="0" y2="5"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="strâmb, ca socotelile de acasă">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>ABC financiar</h1>
+    </div>
+    <p class="lede">Banii sunt timp. Al tău.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="saving home-pay" aria-labelledby="pay-title">
+      <h2 id="pay-title" data-reveal="write"><span>Un salariu, șapte întrebări</span></h2>
+      <p data-reveal>Scrie-l aici și urmărește-l până jos.</p>
+      <label class="field" data-reveal>
+        <span>salariu net</span>
+        <span class="entry"><input id="salary" inputmode="decimal" autocomplete="off" value="5.688" data-tip="media pe țară, august 2026. mulți iau mai puțin"><span class="unit">lei</span></span>
+      </label>
+      <p class="error" id="pay-error" role="alert" hidden></p>
+    </section>
+
+    <div class="road">
+      <section class="stage" aria-labelledby="stage-1">
+        <h2 id="stage-1" data-reveal="write"><span>Vin</span></h2>
+        <p data-reveal>Muncești o lună. O parte din bani nici nu trece pe la tine.</p>
+        <ul class="stops" data-reveal>
+          <li>
+            <a class="stop" href="unde-se-duce-salariul/">
+              <span class="stop-name">Unde se duce salariul</span>
+              <span class="stop-ask">Cât din munca ta e pentru tine?</span>
+              <span class="stop-line" data-line="pay"></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="stage" aria-labelledby="stage-2">
+        <h2 id="stage-2" data-reveal="write"><span>Pleacă</span></h2>
+        <p data-reveal>Orice preț e și timp. Iar la cumpărat, simțul te mai minte.</p>
+        <ul class="stops" data-reveal>
+          <li>
+            <a class="stop" href="cata-viata-te-costa/">
+              <span class="stop-name">Câtă viață te costă</span>
+              <span class="stop-ask">Cât ai muncit pentru ce cumperi?</span>
+              <span class="stop-line" data-line="life"></span>
+            </a>
+          </li>
+          <li>
+            <a class="stop" href="de-ce-cumperi/">
+              <span class="stop-name">De ce cumperi</span>
+              <span class="stop-ask">Știi pe ce se duc? Sau doar ți se pare?</span>
+              <span class="stop-line">fără salariu aici. doar extrasul de cont și ce simți</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="stage" aria-labelledby="stage-3">
+        <h2 id="stage-3" data-reveal="write"><span>Mai vrei ceva</span></h2>
+        <p data-reveal>Poți să aștepți. Sau poți să plătești ca să nu aștepți.</p>
+        <ul class="stops" data-reveal>
+          <li>
+            <a class="stop" href="imi-permit/">
+              <span class="stop-name">Îmi permit?</span>
+              <span class="stop-ask">Când îți ajung banii pentru ce vrei?</span>
+              <span class="stop-line" data-line="afford"></span>
+            </a>
+          </li>
+          <li>
+            <a class="stop" href="cat-costa-banii/">
+              <span class="stop-name">Cât costă banii</span>
+              <span class="stop-ask">Și dacă îi iei cu împrumut?</span>
+              <span class="stop-line" data-line="loan"></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="stage" aria-labelledby="stage-4">
+        <h2 id="stage-4" data-reveal="write"><span>Rămân</span></h2>
+        <p data-reveal>Ce nu cheltui e timp pentru mai târziu. Dacă nu se topește.</p>
+        <ul class="stops" data-reveal>
+          <li>
+            <a class="stop" href="50-plus-1-leu/">
+              <span class="stop-name">50% + 1 leu</span>
+              <span class="stop-ask">Cât timp îți cumperi înapoi?</span>
+              <span class="stop-line" data-line="half"></span>
+            </a>
+          </li>
+          <li>
+            <a class="stop" href="cum-se-topesc-banii/">
+              <span class="stop-name">Cum se topesc banii</span>
+              <span class="stop-ask">Și dacă îi lași pe loc?</span>
+              <span class="stop-line" data-line="melt"></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>Nu trebuie luate pe rând</span></h2>
+      <p data-reveal>Începe cu întrebarea care te sâcâie.</p>
+      <p class="question" data-reveal="write"><span>Care e a ta?</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>Fiecare rând roșu folosește calculul din pagina lui, cu exemplele ei de pornire. Sursele și detaliile sunt acolo.</li>
+        <li>Zilele pentru taxe: contribuții, impozit și TVA, din tot ce plătește firma. Cota e aceeași, așa că zilele nu se schimbă cu salariul.</li>
+        <li>Ora ta = salariul net ÷ 175 de ore. O zi are 8 ore de muncă.</li>
+        <li>Împrumutul are DAE de 10,45%, media la creditele noi de consum în lei (BNR, septembrie 2026).</li>
+        <li>„Azi”, la inflație, înseamnă sfârșitul lui 2025, ultimul an cu date complete (Banca Mondială, din INS).</li>
+        <li>5.688 lei e câștigul salarial mediu net din august 2026 (INS).</li>
+        <li>Nimic din ce scrii nu pleacă din browserul tău.</li>
+      </ul>
+    </details>
+  </main>
+
+  <noscript><p class="error">Rândurile cu cifre au nevoie de JavaScript. Paginile sunt mai sus.</p></noscript>
 </body>
 </html>
