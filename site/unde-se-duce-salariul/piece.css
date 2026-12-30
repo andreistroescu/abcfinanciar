@@ -1,0 +1,44 @@
+/* Unde se duce salariul: only what differs from the shared sheet */
+
+:root {
+  --p-pension: #3d6fa8;
+  --p-health: #2f8f83;
+  --p-tax: #c4201a;
+  --p-employer: #66707c;
+  --p-vat: #a57f23;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --p-pension: #7fa8dc; --p-health: #6cc4b7; --p-tax: #ff7d70; --p-employer: #8d98a5; --p-vat: #d8b45c;
+  }
+}
+
+[data-part="pension"] { --p: var(--p-pension); }
+[data-part="health"] { --p: var(--p-health); }
+[data-part="tax"] { --p: var(--p-tax); }
+[data-part="employer"] { --p: var(--p-employer); }
+[data-part="vat"] { --p: var(--p-vat); }
+[data-part="yours"] { --p: transparent; }
+
+#month { display: block; width: 100%; height: auto; overflow: visible; }
+.hour { fill: var(--p); stroke: var(--cell-line); stroke-width: 1; cursor: help; opacity: 0.88; }
+.hour:hover { opacity: 1; stroke: var(--ink); stroke-width: 2; }
+.animate .hour { animation: mark 240ms ease-out both; }
+
+.parts { display: grid; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 1rem; }
+.parts li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: baseline; }
+.parts .swatch { width: 12px; height: 12px; border: 1px solid var(--cell-line); border-radius: 3px; background: var(--p); }
+.parts strong { font-family: var(--hand); font-size: 1.4rem; line-height: 1.1; white-space: nowrap; }
+.parts .part-label { width: fit-content; cursor: help; }
+.parts [data-part="yours"] { font-weight: 600; }
+
+.track.plain { padding-bottom: 4px; }
+.rest { color: var(--ink-soft); font-size: 1rem; }
+
+.back { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 24px; margin: 0; }
+.back dt { width: fit-content; color: var(--ink); font-family: var(--hand); font-size: 1.8rem; font-weight: 700; line-height: 1.1; border-bottom: 2px solid var(--p); }
+.back dd { margin-top: 6px; font-family: var(--text); font-size: 1.05rem; font-weight: 400; line-height: 1.5; }
+
+@media (min-width: 900px) {
+  .month-box.buy { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 36px; }
+}
