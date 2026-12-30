@@ -6,7 +6,6 @@
 - `site/cat-costa-banii/`: what a loan costs in days of work. From the ABC Financiar posts on interest and on putting money aside.
 - `site/unde-se-duce-salariul/`: where a salary goes. From the posts on net and gross pay, VAT, why we pay taxes, and motorways.
 - Both pages are linked from all the others. Checked locally on desktop and phone sizes, in light and dark.
-- Pull request 1 is merged, but its deploy is still waiting for a GitHub runner.
 
 ## Decided
 - The posts are from 2019, so their figures were replaced with 2026 ones.
