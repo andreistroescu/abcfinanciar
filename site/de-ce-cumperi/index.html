@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>De ce cumperi</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Împarte-ți bugetul după simț, fără cifre. Apoi pune cifrele. Vezi unde te-ai înșelat.">
+  <meta name="description" content="Scrie pe ce s-au dus banii. Apoi arată cât simți că se duce. Vezi unde te-ai înșelat.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
   <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/fonts.css">
@@ -30,9 +30,26 @@
   </header>
 
   <main class="sheet">
+    <section class="saving" aria-labelledby="how-title">
+      <h2 id="how-title" data-reveal="write"><span>Exercițiul</span></h2>
+      <p data-reveal>Durează cam trei minute. Ai nevoie de extrasul de cont.</p>
+      <ol class="steps" data-reveal>
+        <li><strong>Scrii</strong> pe ce s-au dus banii luna trecută.</li>
+        <li><strong>Tragi</strong> de bare, după cât simți că se duce.</li>
+        <li><strong>Vezi</strong> unde te-a mințit simțul.</li>
+      </ol>
+    </section>
+
+    <section class="saving" aria-labelledby="real-title">
+      <h2 id="real-title" data-reveal="write"><span>1. Cu cifre</span></h2>
+      <p data-reveal>Deschide extrasul de cont pe luna trecută. Scrie cât a fost, cu aproximație.</p>
+      <div class="amounts" id="real" data-reveal></div>
+      <p class="rate total" data-reveal>în total <strong id="real-total">–</strong></p>
+    </section>
+
     <section class="saving" aria-labelledby="feel-title">
-      <h2 id="feel-title" data-reveal="write"><span>Fără cifre</span></h2>
-      <p data-reveal>Pe ce se duc banii tăi într-o lună? Nu te uita în aplicația băncii. Trage de fiecare după cum simți.</p>
+      <h2 id="feel-title" data-reveal="write"><span>2. Fără cifre</span></h2>
+      <p data-reveal>Acum uită de extras. Cât ți se pare că se duce pe fiecare, într-o lună obișnuită? Trage de bare: mai la dreapta, mai mult.</p>
       <div class="split" id="feel" data-reveal></div>
       <div class="stack-wrap" data-reveal>
         <div class="stack" id="feel-stack" role="img" aria-label="Bugetul tău, după simț"></div>
@@ -40,18 +57,11 @@
       <p class="note">fără procente. doar cât de mare pare.</p>
     </section>
 
-    <section class="saving" aria-labelledby="real-title">
-      <h2 id="real-title" data-reveal="write"><span>Acum, cu cifrele</span></h2>
-      <p data-reveal>Deschide extrasul de cont pe luna trecută. Scrie cât a fost, cu aproximație.</p>
-      <div class="amounts" id="real" data-reveal></div>
-      <p class="rate total" data-reveal>în total <strong id="real-total">–</strong></p>
-    </section>
-
     <section class="buy reveal-box" id="compare-box" aria-labelledby="compare-title" data-reveal>
       <div class="answer">
-        <p class="answer-label" id="compare-title">cea mai mare surpriză</p>
+        <p class="answer-label" id="compare-title">3. cea mai mare surpriză</p>
         <p class="hero" id="surprise" aria-live="polite">–</p>
-        <p class="hero-sub" id="surprise-sub">pune cifrele mai sus</p>
+        <p class="hero-sub" id="surprise-sub">începe cu cifrele, la pasul 1</p>
       </div>
       <figure class="grid-figure">
         <p class="stack-label">cum simți</p>
@@ -111,7 +121,7 @@
     <details class="method">
       <summary>Cum funcționează</summary>
       <ul>
-        <li>Exercițiul vine dintr-un atelier: întâi bugetul pe simț, fără cifre, apoi cel real.</li>
+        <li>Exercițiul vine dintr-un atelier. Acolo începea cu simțul, iar cifrele veneau la urmă.</li>
         <li>Barele arată cât din total ocupă fiecare grupă. Sub 3% diferență, socotim că ai ghicit.</li>
         <li>Nu e nicio cifră corectă. Doar a ta.</li>
         <li>Nimic din ce scrii nu pleacă din browserul tău și nu se păstrează după ce închizi pagina.</li>

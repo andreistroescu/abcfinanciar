@@ -7,6 +7,8 @@ const $ = id => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const feel = Object.fromEntries(GROUPS.map(g => [g.id, 20]));
 const real = Object.fromEntries(GROUPS.map(g => [g.id, 0]));
+// The bars start out equal, so there is nothing to compare until one of them moves.
+let felt = false;
 
 const pct = x => `${Math.round(x * 100)}%`;
 const lei = n => count(Math.round(n), 'leu', 'lei');
@@ -21,7 +23,8 @@ function buildFeel() {
   for (const g of GROUPS) {
     $(`feel-${g.id}`).addEventListener('input', event => {
       feel[g.id] = Number(event.target.value);
-      render();
+      felt = true;
+      render({ animate: true });
     });
   }
 }
@@ -63,10 +66,11 @@ function render({ animate = false } = {}) {
   const total = Object.values(real).reduce((a, b) => a + b, 0);
   $('real-total').textContent = total > 0 ? lei(total) : '–';
   const box = $('compare-box');
-  box.classList.toggle('ready', total > 0);
-  if (!(total > 0)) {
+  const ready = total > 0 && felt;
+  box.classList.toggle('ready', ready);
+  if (!ready) {
     $('surprise').textContent = '–';
-    $('surprise-sub').textContent = 'pune cifrele mai sus';
+    $('surprise-sub').textContent = total > 0 ? 'acum trage de bare, la pasul 2' : 'începe cu cifrele, la pasul 1';
     $('feel-stack-2').replaceChildren();
     $('real-stack').replaceChildren();
     $('gaps').replaceChildren();
