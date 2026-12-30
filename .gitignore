@@ -1,0 +1,11 @@
+.vercel/
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Private: source material and raw Claude transcripts
+sources/
+*.jsonl
+.claude/settings.local.json
+CLAUDE.local.md
