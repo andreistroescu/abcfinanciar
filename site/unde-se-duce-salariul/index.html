@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unde se duce salariul</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Câte zile pe lună lucrezi pentru pensii, sănătate, impozit și TVA. Și câte pentru tine.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="piece.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="fluturașul de salariu, pe larg">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>Unde se duce salariul</h1>
+    </div>
+    <p class="lede">Net, brut și ce nu vezi.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="buy month-box" aria-labelledby="pay-title" data-reveal>
+      <div class="ask">
+        <h2 id="pay-title">Cât îți intră pe card?</h2>
+        <div class="fields">
+          <label class="field">
+            <span>salariu net</span>
+            <span class="entry"><input id="salary" inputmode="decimal" autocomplete="off" value="5.688" data-tip="media pe țară, august 2026. mulți iau mai puțin"><span class="unit">lei</span></span>
+          </label>
+        </div>
+        <p class="error" id="pay-error" role="alert" hidden></p>
+        <dl class="compare">
+          <div>
+            <dt>brutul, cel din contract</dt>
+            <dd id="gross"></dd>
+          </div>
+          <div>
+            <dt>cât plătește firma, de fapt</dt>
+            <dd id="cost"></dd>
+          </div>
+        </dl>
+        <p class="note" id="flat-note">schimbă salariul. zilele rămân la fel: cota e aceeași pentru toți.</p>
+        <p class="rest" id="deduction-note" hidden>La un salariu ca ăsta poți avea deducere personală. Atunci impozitul e ceva mai mic decât aici.</p>
+      </div>
+
+      <div class="answer">
+        <p class="answer-label">pentru taxe și contribuții lucrezi</p>
+        <p class="hero" id="hero" aria-live="polite"></p>
+        <p class="hero-sub">din cele 22 de zile ale lunii.</p>
+        <figure class="grid-figure">
+          <svg id="month" role="img"></svg>
+          <figcaption>un pătrățel, o oră. o coloană, o zi.</figcaption>
+        </figure>
+        <ul class="parts" id="parts"></ul>
+      </div>
+    </section>
+
+    <section class="saving" aria-labelledby="vat-title">
+      <h2 id="vat-title" data-reveal="write"><span>Apoi mergi la magazin</span></h2>
+      <p data-reveal>TVA e o taxă pe consum. E deja în preț, așa că n-o simți. Uită-te pe bon.</p>
+      <div class="slider" data-reveal>
+        <label for="standard">pe aproape orice, cu TVA de 21% <strong id="standard-share"></strong><strong id="standard-money" class="slider-money"></strong></label>
+        <div class="track plain"><input type="range" id="standard" min="0" max="100" step="5" value="35"></div>
+      </div>
+      <div class="slider" data-reveal>
+        <label for="reduced">pe mâncare, medicamente, cărți, cu 11% <strong id="reduced-share"></strong><strong id="reduced-money" class="slider-money"></strong></label>
+        <div class="track plain"><input type="range" id="reduced" min="0" max="100" step="5" value="30"></div>
+      </div>
+      <p class="rest" id="rest"></p>
+      <p class="note" id="vat-note" aria-live="polite"></p>
+    </section>
+
+    <section class="saving" aria-labelledby="back-title">
+      <h2 id="back-title" data-reveal="write"><span>Ce primești înapoi</span></h2>
+      <dl class="back" data-reveal>
+        <div data-part="pension">
+          <dt>Pensii</dt>
+          <dd>Ale celor de azi. A ta, mai târziu, o plătesc alții.</dd>
+        </div>
+        <div data-part="health">
+          <dt>Sănătate</dt>
+          <dd>Medicul de familie, spitalul, ambulanța. Și când n-ai nevoie de ele.</dd>
+        </div>
+        <div data-part="tax">
+          <dt>Restul</dt>
+          <dd>Școli, poliție, drumuri. Și autostrăzi, ca să ajungi mai repede.</dd>
+        </div>
+      </dl>
+      <p class="note" data-reveal>câți kilometri de autostradă s-au făcut anul ăsta? merită urmărit.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>De ce plătim taxe?</span></h2>
+      <p data-reveal>Se spune că sunt prețul civilizației.</p>
+      <p data-reveal>În unele țări, oamenii văd zilnic pe ce se duc banii. În altele, ridică din umeri.</p>
+      <blockquote data-reveal>E greu să ceri socoteală pentru bani pe care nu știi că i-ai dat.</blockquote>
+      <p class="question" data-reveal="write"><span>Tu ce vezi din banii tăi?</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>Din brut se rețin 25% pentru pensii (CAS) și 10% pentru sănătate (CASS). Din ce rămâne, 10% e impozit. Peste brut, firma mai plătește 2,25% (contribuția asiguratorie pentru muncă). Sunt cotele din decembrie 2026.</li>
+        <li>Pornim de la net și calculăm brutul înapoi: net ÷ 0,585. Fără tichete, bonusuri sau scutiri.</li>
+        <li>Până la 6.325 lei brut există o deducere personală, care depinde și de câți oameni ai în grijă. Aici n-o punem la socoteală.</li>
+        <li>Din cei 25% pentru pensii, 4,75 puncte merg la Pilonul II, dacă ești înscris. Banii aceia sunt în contul tău.</li>
+        <li>TVA e în preț: din 121 de lei, 21 sunt TVA. Cât cheltui la fiecare cotă e doar un exemplu, mută tu.</li>
+        <li>Accizele la carburant, alcool și tutun nu sunt aici. Nici impozitele pe casă sau pe mașină.</li>
+        <li>Luna are 22 de zile a câte 8 ore. Orele sunt rotunjite în desen, nu și în calcul.</li>
+        <li>5.688 lei e câștigul salarial mediu net din august 2026 (INS).</li>
+        <li>Nimic din ce scrii nu pleacă din browserul tău.</li>
+      </ul>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <a href="../cata-viata-te-costa/">Câtă viață te costă</a>
+      <a href="../cum-se-topesc-banii/">Cum se topesc banii</a>
+      <a href="../de-ce-cumperi/">De ce cumperi</a>
+      <a href="../50-plus-1-leu/">50% + 1 leu</a>
+      <a href="../cat-costa-banii/">Cât costă banii</a>
+      <span aria-current="page">Unde se duce salariul</span>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Calculatorul are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>

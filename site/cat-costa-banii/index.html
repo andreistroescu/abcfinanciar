@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cât costă banii</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Câte zile muncești doar pentru dobândă. Pune suma, DAE și cât timp o dai înapoi.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="piece.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="citește și scrisul mic">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>Cât costă banii</h1>
+    </div>
+    <p class="lede">Banii de mâine, azi. Contra cost.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="buy loan-box" aria-labelledby="loan-title" data-reveal>
+      <div class="ask">
+        <h2 id="loan-title">Cât împrumuți?</h2>
+        <div class="chips" id="chips" role="group" aria-label="Exemple"></div>
+        <div class="fields">
+          <label class="field">
+            <span>suma</span>
+            <span class="entry"><input id="amount" inputmode="decimal" autocomplete="off" value="10.000"><span class="unit">lei</span></span>
+          </label>
+          <label class="field">
+            <span>DAE</span>
+            <span class="entry"><input id="dae" inputmode="decimal" autocomplete="off" value="10,45" data-tip="dobânda, cu tot cu comisioane. scrie în contract"><span class="unit">%</span></span>
+          </label>
+          <label class="field">
+            <span>salariu net</span>
+            <span class="entry"><input id="salary" inputmode="decimal" autocomplete="off" value="5.688" data-tip="media pe țară, august 2026. mulți iau mai puțin"><span class="unit">lei</span></span>
+          </label>
+        </div>
+        <div class="slider">
+          <label for="term">dai înapoi în <strong id="term-label">5 ani</strong></label>
+          <div class="track plain">
+            <input type="range" id="term" min="0" max="12" step="1" value="6">
+          </div>
+        </div>
+        <p class="error" id="loan-error" role="alert" hidden></p>
+      </div>
+
+      <div class="answer">
+        <p class="answer-label">doar pentru dobândă muncești</p>
+        <p class="hero" id="hero" aria-live="polite"></p>
+        <p class="hero-sub" id="hero-sub"></p>
+        <figure class="grid-figure">
+          <svg id="loan" role="img"></svg>
+          <ul class="key">
+            <li>banii împrumutați</li>
+            <li class="key-interest">dobânda</li>
+          </ul>
+          <figcaption id="loan-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="saving" aria-labelledby="scale-title">
+      <h2 id="scale-title" data-reveal="write"><span>E scump creditul?</span></h2>
+      <p data-reveal>Uită-te la inflație. Un credit bun stă aproape de ea. Unul rău, cu 7–10 puncte peste.</p>
+      <figure class="grid-figure" data-reveal>
+        <svg id="scale" role="img"></svg>
+      </figure>
+      <p class="note" id="scale-note" aria-live="polite"></p>
+    </section>
+
+    <section class="saving" aria-labelledby="gather-title">
+      <h2 id="gather-title" data-reveal="write"><span>Și dacă strângi întâi?</span></h2>
+      <p data-reveal>Aceeași rată, <strong id="payment"></strong> pe lună. Doar că o pui deoparte.</p>
+      <dl class="compare" data-reveal>
+        <div>
+          <dt>cu credit, plătești</dt>
+          <dd id="with-loan"></dd>
+        </div>
+        <div>
+          <dt>fără credit, strângi suma în</dt>
+          <dd id="without-loan"></dd>
+        </div>
+      </dl>
+      <p class="note" data-reveal>Diferența e prețul lui „acum”.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>De ce ne împrumutăm?</span></h2>
+      <p data-reveal>Uneori se strică ceva. Uneori e o urgență.</p>
+      <p data-reveal>Uneori doar vrem.</p>
+      <blockquote data-reveal>Un credit e un produs, ca oricare altul de la magazin. Are și vânzători.</blockquote>
+      <p class="question" data-reveal="write"><span>Tu ce n-ai putea amâna?</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>Rate egale, lunare. Din DAE scoatem dobânda pe o lună. Comisioanele sunt deja în DAE, așa că le numărăm la dobândă.</li>
+        <li>Zilele de muncă = dobânda totală ÷ ora ta. Ora ta = salariul net ÷ 175 de ore. O zi are 8 ore de muncă.</li>
+        <li>10,45% e DAE medie la creditele noi de consum în lei, iar 6,35% la cele pentru locuințe (BNR, septembrie 2026). Sunt medii, nu oferte.</li>
+        <li>Inflația: 6,74% pe an, în noiembrie 2026 (INS). Se schimbă, iar multe credite au dobândă variabilă. Comparația e cu ce știm azi.</li>
+        <li>„Aproape” și „departe” de inflație sunt o regulă simplă, nu o lege.</li>
+        <li>Când strângi întâi, nu punem la socoteală dobânda din depozit și nici că prețul poate crește între timp. La o casă, contează și chiria.</li>
+        <li>5.688 lei e câștigul salarial mediu net din august 2026 (INS). Sumele din exemple sunt rotunjite, doar de pornire.</li>
+        <li>E o măsură, nu un sfat. Nimic din ce scrii nu pleacă din browserul tău.</li>
+      </ul>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <a href="../cata-viata-te-costa/">Câtă viață te costă</a>
+      <a href="../cum-se-topesc-banii/">Cum se topesc banii</a>
+      <a href="../de-ce-cumperi/">De ce cumperi</a>
+      <a href="../50-plus-1-leu/">50% + 1 leu</a>
+      <span aria-current="page">Cât costă banii</span>
+      <a href="../unde-se-duce-salariul/">Unde se duce salariul</a>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Calculatorul are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>

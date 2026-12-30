@@ -1,0 +1,34 @@
+/* Cât costă banii: only what differs from the shared sheet */
+
+#loan, #scale { display: block; width: 100%; height: auto; overflow: visible; }
+
+.bar { cursor: help; }
+.bar .hit { fill: transparent; }
+.bar .principal { fill: var(--gold); opacity: 0.8; }
+.bar .interest { fill: var(--red); }
+.bar:hover .principal { opacity: 1; }
+.animate .bar { animation: mark 240ms ease-out both; }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 1rem; }
+.key li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--gold); vertical-align: -1px; }
+.key .key-interest::before { background: var(--red); }
+
+.track.plain { padding-bottom: 4px; }
+
+.scale-line { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.scale-far { fill: var(--wash); }
+.scale-gap { stroke: var(--red); stroke-width: 7; stroke-linecap: round; opacity: 0.55; }
+.scale-inflation { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 4 4; }
+.scale-you { fill: var(--red); }
+#scale text { font-family: var(--hand); font-size: 21px; font-weight: 700; }
+.text-inflation { fill: var(--ink-soft); }
+.text-you { fill: var(--red); }
+
+@media (min-width: 900px) {
+  .loan-box.buy { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 36px; }
+}
+
+@media (max-width: 599px) {
+  #scale text { font-size: 33px; }
+  .text-inflation { transform: translateY(8px); }
+}
