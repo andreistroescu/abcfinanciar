@@ -1,0 +1,76 @@
+/* De ce cumperi: only what differs from the shared sheet */
+
+:root {
+  --g-food: #c4201a;
+  --g-transport: #3d6fa8;
+  --g-home: #1d232b;
+  --g-holidays: #2f8f83;
+  --g-fun: #a57f23;
+  --g-shopping: #b5487a;
+  --g-other: #66707c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --g-food: #ff7d70; --g-transport: #7fa8dc; --g-home: #eef1f4; --g-holidays: #6cc4b7;
+    --g-fun: #d8b45c; --g-shopping: #e38bb3; --g-other: #66707c;
+  }
+}
+
+[data-group="food"] { --g: var(--g-food); }
+[data-group="transport"] { --g: var(--g-transport); }
+[data-group="home"] { --g: var(--g-home); }
+[data-group="holidays"] { --g: var(--g-holidays); }
+[data-group="fun"] { --g: var(--g-fun); }
+[data-group="shopping"] { --g: var(--g-shopping); }
+[data-group="other"] { --g: var(--g-other); }
+
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--g); vertical-align: -1px; }
+
+/* Step 1: sliders without numbers */
+.split { display: grid; gap: 0; }
+.feel-row { display: grid; grid-template-columns: 12px minmax(0, 9rem) minmax(0, 1fr); gap: 0 10px; align-items: center; }
+.feel-row .swatch { margin: 0; }
+.feel-label { font-size: 1rem; }
+.feel-row input[type="range"] { height: 36px; accent-color: var(--g); }
+
+/* Stacked bars, hand-drawn edges */
+.stack-wrap { padding-top: 6px; }
+.stack {
+  display: flex;
+  height: 42px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 10px 5px 12px 6px / 6px 12px 5px 10px;
+  background: var(--paper);
+}
+.stack .piece { flex-basis: 0; min-width: 0; background: var(--g); opacity: 0.85; border-right: 2px solid var(--paper); cursor: help; transition: flex-grow 260ms ease; }
+.stack .piece:last-child { border-right: 0; }
+.stack .piece:hover { opacity: 1; }
+
+/* Step 2: amounts */
+.amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 24px; }
+.amounts .field > span:first-child { display: flex; align-items: center; }
+.total { padding: 0; }
+
+/* The comparison box stays quiet until there are numbers */
+.reveal-box:not(.ready) .grid-figure { opacity: 0.35; }
+.stack-label { margin-top: 6px; color: var(--ink-soft); font-family: var(--hand); font-size: 1.3rem; line-height: 1.1; }
+.gaps { display: grid; gap: 2px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 1rem; }
+.gaps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; color: var(--ink-soft); }
+.gaps .gap-text { font-family: var(--hand); font-size: 1.25rem; }
+.gaps li.loud { color: var(--ink); }
+.gaps li.loud .gap-text { color: var(--red); }
+#surprise { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+
+/* Talk */
+.steps, .questions { display: grid; gap: 10px; margin: 0; padding-left: 22px; }
+.steps strong { font-family: var(--hand); font-size: 1.4rem; font-weight: 700; margin-right: 4px; }
+.questions li::marker { color: var(--red); }
+
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 24px; margin: 0; }
+.kinds dt { width: fit-content; border-bottom: 2px solid var(--red); font-family: var(--hand); font-size: 1.8rem; font-weight: 700; line-height: 1.1; cursor: help; }
+.kinds dd { margin-top: 6px; font-family: var(--text); font-size: 1.05rem; font-weight: 400; line-height: 1.5; }
+
+@media (min-width: 900px) {
+  .reveal-box.buy { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; }
+}

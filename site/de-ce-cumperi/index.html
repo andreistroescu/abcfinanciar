@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De ce cumperi</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Împarte-ți bugetul după simț, fără cifre. Apoi pune cifrele. Vezi unde te-ai înșelat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="piece.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="ai simțit nevoia s-o îndrepți?">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>De ce cumperi</h1>
+    </div>
+    <p class="lede">E despre psihologie, nu despre cifre.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="saving" aria-labelledby="feel-title">
+      <h2 id="feel-title" data-reveal="write"><span>Fără cifre</span></h2>
+      <p data-reveal>Pe ce se duc banii tăi într-o lună? Nu te uita în aplicația băncii. Trage de fiecare după cum simți.</p>
+      <div class="split" id="feel" data-reveal></div>
+      <div class="stack-wrap" data-reveal>
+        <div class="stack" id="feel-stack" role="img" aria-label="Bugetul tău, după simț"></div>
+      </div>
+      <p class="note">fără procente. doar cât de mare pare.</p>
+    </section>
+
+    <section class="saving" aria-labelledby="real-title">
+      <h2 id="real-title" data-reveal="write"><span>Acum, cu cifrele</span></h2>
+      <p data-reveal>Deschide extrasul de cont pe luna trecută. Scrie cât a fost, cu aproximație.</p>
+      <div class="amounts" id="real" data-reveal></div>
+      <p class="rate total" data-reveal>în total <strong id="real-total">–</strong></p>
+    </section>
+
+    <section class="buy reveal-box" id="compare-box" aria-labelledby="compare-title" data-reveal>
+      <div class="answer">
+        <p class="answer-label" id="compare-title">cea mai mare surpriză</p>
+        <p class="hero" id="surprise" aria-live="polite">–</p>
+        <p class="hero-sub" id="surprise-sub">pune cifrele mai sus</p>
+      </div>
+      <figure class="grid-figure">
+        <p class="stack-label">cum simți</p>
+        <div class="stack" id="feel-stack-2" aria-hidden="true"></div>
+        <p class="stack-label">cum e</p>
+        <div class="stack" id="real-stack" aria-hidden="true"></div>
+        <ul class="gaps" id="gaps"></ul>
+      </figure>
+    </section>
+
+    <section class="saving" aria-labelledby="talk-title">
+      <h2 id="talk-title" data-reveal="write"><span>Uită-te la diferență</span></h2>
+      <ol class="steps" data-reveal>
+        <li><strong>Ce simți?</strong> Surpriză, rușine, liniște. Toate sunt bune de știut.</li>
+        <li><strong>Ce ai aflat?</strong> Unde te-a mințit simțul. De obicei, la lucrurile mici și dese.</li>
+        <li><strong>Ce schimbi?</strong> Un singur lucru. Luna asta.</li>
+      </ol>
+    </section>
+
+    <section class="saving" aria-labelledby="kinds-title">
+      <h2 id="kinds-title" data-reveal="write"><span>Trei feluri de a cumpăra</span></h2>
+      <dl class="kinds" data-reveal>
+        <div>
+          <dt data-tip="ale mele: instrumente muzicale și cărți">Din impuls</dt>
+          <dd>Îl vezi, îl vrei, e al tău. Fiecare are câteva. Care sunt ale tale?</dd>
+        </div>
+        <div>
+          <dt data-tip="„pentru că meriți”">Ca terapie</dt>
+          <dd>Plătești ca să te simți mai bine. Nu e niciodată răspunsul.</dd>
+        </div>
+        <div>
+          <dt data-tip="mall-ul e catedrala de azi">Ca ritual</dt>
+          <dd>Ieșitul la cumpărături ține de urât. Scade singurătatea. Și banii.</dd>
+        </div>
+      </dl>
+      <p class="note" data-reveal>Al treilea spațiu, locul care nu e nici casă, nici muncă, a ajuns să fie un magazin.</p>
+    </section>
+
+    <section class="saving" aria-labelledby="mirror-title">
+      <h2 id="mirror-title" data-reveal="write"><span>Întrebări pentru tine</span></h2>
+      <ul class="questions" data-reveal>
+        <li>Cum te-ai descrie, financiar, într-un singur cuvânt?</li>
+        <li>Tu controlezi banii sau banii te controlează pe tine?</li>
+        <li>Cumperi mai des din nevoie, din dorință sau din impuls?</li>
+        <li>Când cheltui, simți mai multă vină sau mai multă bucurie?</li>
+      </ul>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>Pe cine imiți?</span></h2>
+      <p data-reveal>Cele mai multe dorințe nu sunt ale noastre. Le-am văzut la alții.</p>
+      <blockquote data-reveal>Cea mai importantă decizie din viața ta s-ar putea să fie pe cine imiți.</blockquote>
+      <p data-reveal>Un jurnal te ajută să știi ce vrei tu, înainte să-ți spună o reclamă.</p>
+      <p class="question" data-reveal="write"><span>Tu ce ai cumpăra dacă n-ar vedea nimeni?</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum funcționează</summary>
+      <ul>
+        <li>Exercițiul vine dintr-un atelier: întâi bugetul pe simț, fără cifre, apoi cel real.</li>
+        <li>Barele arată cât din total ocupă fiecare grupă. Sub 3% diferență, socotim că ai ghicit.</li>
+        <li>Nu e nicio cifră corectă. Doar a ta.</li>
+        <li>Nimic din ce scrii nu pleacă din browserul tău și nu se păstrează după ce închizi pagina.</li>
+      </ul>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <a href="../cata-viata-te-costa/">Câtă viață te costă</a>
+      <a href="../cum-se-topesc-banii/">Cum se topesc banii</a>
+      <span aria-current="page">De ce cumperi</span>
+      <a href="../50-plus-1-leu/">50% + 1 leu</a>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Pagina are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>
