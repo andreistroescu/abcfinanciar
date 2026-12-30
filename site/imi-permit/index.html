@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Îmi permit?</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Cât îți rămâne liber pe lună și când îți ajunge pentru ce vrei.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='8' width='22' height='16' fill='%23fdfcf8' stroke='%23a57f23' stroke-width='3' transform='rotate(-6 16 16)'/%3E%3C/svg%3E">
+  <link rel="preload" href="../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="piece.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="brand">abcfinanciar.ro</p>
+    <div class="frame" data-tip="depinde. de ce plătești deja">
+      <svg class="frame-lines" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="6" y="6" width="588" height="228"/>
+        <rect x="16" y="16" width="568" height="208"/>
+      </svg>
+      <h1>Îmi permit?</h1>
+    </div>
+    <p class="lede">Ghete, televizor, mașină. Sau o chitară.</p>
+  </header>
+
+  <main class="sheet">
+    <section class="saving" aria-labelledby="free-title">
+      <h2 id="free-title" data-reveal="write"><span>Banii tăi liberi</span></h2>
+      <p data-reveal>Venitul disponibil e ce rămâne după taxe: salariul net. Dar nu e tot de cheltuit. Scade ce trebuie plătit și ce pui deoparte. Restul e liber.</p>
+      <div class="fields" data-reveal>
+        <label class="field">
+          <span>salariu net</span>
+          <span class="entry"><input id="salary" inputmode="decimal" autocomplete="off" value="5.688" data-tip="media pe țară, august 2026. mulți iau mai puțin"><span class="unit">lei</span></span>
+        </label>
+        <label class="field">
+          <span>trebuie plătit</span>
+          <span class="entry"><input id="fixed" inputmode="decimal" autocomplete="off" value="3.500" data-tip="chirie, facturi, mâncare, drum, rate, abonamente"><span class="unit">lei</span></span>
+        </label>
+        <label class="field">
+          <span>pui deoparte</span>
+          <span class="entry"><input id="saved" inputmode="decimal" autocomplete="off" value="1.000" data-tip="pentru mai târziu. nu pentru ghete"><span class="unit">lei</span></span>
+        </label>
+      </div>
+      <p class="error" id="pay-error" role="alert" hidden></p>
+      <div data-reveal>
+        <div class="strip" id="strip" role="img">
+          <span id="strip-fixed" data-part="fixed" data-tip="se duc orice ai face"></span><span id="strip-saved" data-part="saved" data-tip="ai tăi, dar mai târziu"></span><span id="strip-free" data-part="free" data-tip="ai tăi, acum"></span>
+        </div>
+      </div>
+      <ul class="parts" data-reveal>
+        <li data-part="fixed"><span class="swatch"></span><span>trebuie plătit</span><strong id="amount-fixed"></strong></li>
+        <li data-part="saved"><span class="swatch"></span><span>pui deoparte</span><strong id="amount-saved"></strong></li>
+        <li data-part="free"><span class="swatch"></span><span>liberi</span><strong id="amount-free"></strong></li>
+      </ul>
+      <p class="note" id="free-note" aria-live="polite"></p>
+    </section>
+
+    <section class="buy want-box" aria-labelledby="want-title" data-reveal>
+      <div class="ask">
+        <h2 id="want-title">Ce ți-ai dori?</h2>
+        <div class="chips" id="chips" role="group" aria-label="Exemple"></div>
+        <div class="fields">
+          <label class="field">
+            <span>preț</span>
+            <span class="entry"><input id="price" inputmode="decimal" autocomplete="off" value="3.000"><span class="unit">lei</span></span>
+          </label>
+          <label class="field">
+            <span>apoi, pe lună</span>
+            <span class="entry"><input id="upkeep" inputmode="decimal" autocomplete="off" value="0" data-tip="benzină, asigurare, corzi, abonament la sală"><span class="unit">lei</span></span>
+          </label>
+        </div>
+        <p class="error" id="price-error" role="alert" hidden></p>
+        <div class="slider">
+          <label for="share">din banii liberi, pui <strong id="share-label">50%</strong><strong id="share-money" class="slider-money"></strong></label>
+          <div class="track plain">
+            <input type="range" id="share" min="10" max="100" step="10" value="50">
+          </div>
+        </div>
+      </div>
+
+      <div class="answer">
+        <p class="answer-label">îți permiți</p>
+        <p class="hero" id="hero" aria-live="polite"></p>
+        <p class="hero-sub" id="hero-sub"></p>
+        <figure class="grid-figure">
+          <svg id="months" role="img"></svg>
+          <figcaption id="months-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="saving" aria-labelledby="term-title">
+      <h2 id="term-title" data-reveal="write"><span>Și dacă iei în rate?</span></h2>
+      <p data-reveal>Fără dobândă, să zicem. Tot din banii liberi se plătește.</p>
+      <div class="slider" data-reveal>
+        <label for="term">rate timp de <strong id="term-label">1 an</strong></label>
+        <div class="track plain">
+          <input type="range" id="term" min="0" max="8" step="1" value="3">
+        </div>
+      </div>
+      <dl class="compare" data-reveal>
+        <div>
+          <dt>rata, pe lună</dt>
+          <dd id="payment"></dd>
+        </div>
+        <div>
+          <dt>liberi îți rămân, pe lună</dt>
+          <dd id="left"></dd>
+        </div>
+      </dl>
+      <p class="note" id="term-note" aria-live="polite"></p>
+      <p class="more" data-reveal>Dacă au și dobândă, vezi <a href="../cat-costa-banii/">cât costă banii</a>.</p>
+    </section>
+
+    <section class="saving" aria-labelledby="ask-title">
+      <h2 id="ask-title" data-reveal="write"><span>Înainte să cumperi</span></h2>
+      <ol class="steps" data-reveal>
+        <li><strong>Cât costă, de fapt?</strong> Ghetele, cât scrie pe etichetă. Mașina, și ce vine după.</li>
+        <li><strong>De câte ori?</strong> Împarte prețul la de câte ori îl folosești. Un hobby din sertar e scump.</li>
+        <li><strong>În locul a ce?</strong> Banii liberi sunt aceiași pentru toate.</li>
+        <li><strong>Și peste o lună?</strong> Unele dorințe trec singure. Celelalte merită.</li>
+      </ol>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" data-reveal="write"><span>Uneori răspunsul e da</span></h2>
+      <p data-reveal>Ai plătit tot. Ai pus deoparte. Ai strâns.</p>
+      <blockquote data-reveal>Atunci cumpără. Și bucură-te, fără vină.</blockquote>
+      <p class="question" data-reveal="write"><span>Dacă ți-ai permite, ai mai vrea?</span></p>
+    </section>
+
+    <details class="method">
+      <summary>Cum am calculat</summary>
+      <ul>
+        <li>Banii liberi = salariul net − ce trebuie plătit − ce pui deoparte. În statistici, „venit disponibil” înseamnă tot ce rămâne după taxe și contribuții. Aici mergem un pas mai departe.</li>
+        <li>Nu există un procent corect. Depinde de salariu, de chirie și de câți sunteți.</li>
+        <li>Lunile = prețul ÷ cât pui pe lună, rotunjit în sus. Prima lună e asta.</li>
+        <li>„Nu încă” apare când nu ai bani liberi sau când costul lunar de după e mai mare decât ei.</li>
+        <li>Ratele sunt egale și fără dobândă sau comisioane. Din ce rămâne scădem și costul lunar. E varianta cea mai bună, nu cea obișnuită.</li>
+        <li>Nu punem la socoteală dobânda la economii și nici că prețul se poate schimba până atunci.</li>
+        <li>5.688 lei e câștigul salarial mediu net din august 2026 (INS). Celelalte sume sunt exemple rotunjite, doar de pornire.</li>
+        <li>E o măsură, nu un sfat. Nimic din ce scrii nu pleacă din browserul tău.</li>
+      </ul>
+    </details>
+
+    <nav class="pieces" aria-label="Alte pagini">
+      <a href="../cata-viata-te-costa/">Câtă viață te costă</a>
+      <a href="../cum-se-topesc-banii/">Cum se topesc banii</a>
+      <a href="../de-ce-cumperi/">De ce cumperi</a>
+      <a href="../50-plus-1-leu/">50% + 1 leu</a>
+      <a href="../cat-costa-banii/">Cât costă banii</a>
+      <a href="../unde-se-duce-salariul/">Unde se duce salariul</a>
+      <span aria-current="page">Îmi permit?</span>
+    </nav>
+  </main>
+
+  <noscript><p class="error">Calculatorul are nevoie de JavaScript ca să funcționeze.</p></noscript>
+</body>
+</html>
