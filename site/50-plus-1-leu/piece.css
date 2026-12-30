@@ -40,6 +40,8 @@
 
 .small-dd { font-size: 1.9rem; }
 
+.downloads .chip { text-decoration: none; }
+
 
 @media (min-width: 900px) {
   .ledger.buy { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
