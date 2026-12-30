@@ -1,6 +1,6 @@
 # abcfinanciar.ro
 
-Six small interactive pages about money, in Romanian. Draft: https://abcfinanciar.vercel.app
+Seven small interactive pages about money, in Romanian. Draft: https://abcfinanciar.vercel.app
 
 - `site/`: the website
 - `CLAUDE.md`: the project rules; Claude Code reads them when you open this folder
